@@ -61,6 +61,7 @@ npm run preview
 ```bash
 npm run typecheck
 npm run lint
+npm test
 npm run test:storage
 ```
 

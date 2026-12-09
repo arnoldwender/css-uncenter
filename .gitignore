@@ -22,10 +22,12 @@ dist-ssr
 *.sw?
 .env
 .env.*
+!.env.example
 coverage
 audit
 output
 .claude
+.remember/
 
 # Local Netlify folder
 .netlify
@@ -38,3 +40,6 @@ hackaton-*.png
 # Session reports and hand-offs carry local paths; they are kept outside this public repository.
 docs/handoffs/
 docs/hackaton-runs/
+docs/*-AUDIT-*.md
+docs/ARCHITECTURE-2*.md
+docs/god-audit/
