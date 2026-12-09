@@ -28,7 +28,7 @@ export function Achievements({ achievements, unlockedIds, newlyUnlocked }: Achie
         style={{
           fontSize: "0.62rem",
           letterSpacing: "4px",
-          color: "#00ffff77",
+          color: "#66e6e6",
           marginBottom: "0.75rem",
         }}
       >
@@ -47,24 +47,23 @@ export function Achievements({ achievements, unlockedIds, newlyUnlocked }: Achie
               animate={isNew ? { scale: [1, 1.15, 1], borderColor: ["#00ffff22", "#00ffff", "#00ffff22"] } : {}}
               transition={{ duration: 0.6 }}
               style={{
-                border: `1px solid ${unlocked ? "#00ffff44" : "#00ffff11"}`,
-                background: unlocked ? "#00ffff08" : "transparent",
+                border: `1px solid ${unlocked ? "#00ffff55" : "#00ffff22"}`,
+                background: unlocked ? "#00ffff0a" : "transparent",
                 padding: "0.5rem",
                 textAlign: "center",
-                opacity: unlocked ? 1 : 0.35,
               }}
             >
-              <div style={{ marginBottom: "0.3rem", display: "flex", justifyContent: "center" }}>
+              <div style={{ marginBottom: "0.3rem", display: "flex", justifyContent: "center" }} aria-hidden="true">
                 <IconComponent
                   size={16}
-                  color={unlocked ? "#00ffff" : "#00ffff44"}
+                  color={unlocked ? "#00ffff" : "#54d9d9"}
                   style={{ filter: unlocked ? "drop-shadow(0 0 4px #00ffff)" : "none" }}
                 />
               </div>
-              <div style={{ fontSize: "0.5rem", color: unlocked ? "#00ffff" : "#00ffff44", letterSpacing: "1px", marginBottom: "0.15rem" }}>
+              <div style={{ fontSize: "0.5rem", color: unlocked ? "#00ffff" : "#54d9d9", letterSpacing: "1px", marginBottom: "0.15rem" }}>
                 {ach.title}
               </div>
-              <div style={{ fontSize: "0.45rem", color: "#00ffff33", lineHeight: "1.3" }}>
+              <div style={{ fontSize: "0.45rem", color: unlocked ? "#b3ffff" : "#48c9c9", lineHeight: "1.3" }}>
                 {unlocked ? ach.description : "???"}
               </div>
             </m.div>
@@ -80,6 +79,7 @@ export function Achievements({ achievements, unlockedIds, newlyUnlocked }: Achie
             animate={{ opacity: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, y: -20, x: "-50%" }}
             transition={{ duration: 0.4 }}
+            role="status"
             style={{
               position: "fixed",
               bottom: "2rem",
@@ -93,7 +93,7 @@ export function Achievements({ achievements, unlockedIds, newlyUnlocked }: Achie
               fontFamily: "monospace",
             }}
           >
-            <div style={{ fontSize: "0.55rem", color: "#00ffff66", letterSpacing: "3px", marginBottom: "0.3rem" }}>
+            <div style={{ fontSize: "0.55rem", color: "#66e6e6", letterSpacing: "3px", marginBottom: "0.3rem" }}>
               ACHIEVEMENT UNLOCKED
             </div>
             <div style={{ fontSize: "0.75rem", color: "#00ffff", letterSpacing: "1px" }}>

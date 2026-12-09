@@ -25,7 +25,7 @@ export function ScoreBoard({ score, highScore, globalCounter }: ScoreBoardProps)
           textAlign: "center",
         }}
       >
-        <div style={{ fontSize: "0.5rem", color: "#00ffff55", letterSpacing: "2px", marginBottom: "0.3rem" }}>
+        <div style={{ fontSize: "0.5rem", color: "#66e6e6", letterSpacing: "2px", marginBottom: "0.3rem" }}>
           SCORE
         </div>
         <m.div
@@ -52,14 +52,14 @@ export function ScoreBoard({ score, highScore, globalCounter }: ScoreBoardProps)
           textAlign: "center",
         }}
       >
-        <div style={{ fontSize: "0.5rem", color: "#00ffff55", letterSpacing: "2px", marginBottom: "0.3rem" }}>
+        <div style={{ fontSize: "0.5rem", color: "#66e6e6", letterSpacing: "2px", marginBottom: "0.3rem" }}>
           HIGH SCORE
         </div>
         <div
           style={{
             fontSize: "1.2rem",
             fontFamily: "monospace",
-            color: score >= highScore && score > 0 ? "#ffff00" : "#00ffff88",
+            color: score >= highScore && score > 0 ? "#ffff00" : "#b3ffff",
             fontWeight: "bold",
           }}
         >
@@ -75,14 +75,14 @@ export function ScoreBoard({ score, highScore, globalCounter }: ScoreBoardProps)
           textAlign: "center",
         }}
       >
-        <div style={{ fontSize: "0.5rem", color: "#00ffff55", letterSpacing: "2px", marginBottom: "0.3rem" }}>
+        <div style={{ fontSize: "0.5rem", color: "#66e6e6", letterSpacing: "2px", marginBottom: "0.3rem" }}>
           LIBERATED
         </div>
         <div
           style={{
             fontSize: "1.2rem",
             fontFamily: "monospace",
-            color: "#00ffff88",
+            color: "#b3ffff",
             fontWeight: "bold",
           }}
         >

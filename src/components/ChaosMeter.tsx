@@ -7,7 +7,7 @@ interface ChaosMeterProps {
 
 export function ChaosMeter({ chaos }: ChaosMeterProps) {
   const barColor =
-    chaos >= 100 ? "#ff00ff" : chaos > 75 ? "#ff0000" : chaos > 50 ? "#ff9900" : "#00ffff";
+    chaos >= 100 ? "#ff77ff" : chaos > 75 ? "#ff6b6b" : chaos > 50 ? "#ffaa33" : "#00ffff";
 
   const label =
     chaos >= 100
@@ -29,7 +29,7 @@ export function ChaosMeter({ chaos }: ChaosMeterProps) {
           display: "flex",
           justifyContent: "space-between",
           fontSize: "0.62rem",
-          color: "#00ffff77",
+          color: "#66e6e6",
           marginBottom: "0.4rem",
           letterSpacing: "2px",
         }}
@@ -82,7 +82,7 @@ export function ChaosMeter({ chaos }: ChaosMeterProps) {
             key={tick}
             style={{
               fontSize: "0.45rem",
-              color: chaos >= tick ? barColor : "#00ffff22",
+              color: chaos >= tick ? barColor : "#54d9d9",
               transition: "color 0.3s",
             }}
           >

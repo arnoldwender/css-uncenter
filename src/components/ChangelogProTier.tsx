@@ -1,4 +1,4 @@
-import { useState, useId } from "react";
+import { useState, useId, useRef, useEffect } from "react";
 import { m, AnimatePresence } from "framer-motion";
 
 /* ── Fake Changelog + Pro Tier marketing panel ── */
@@ -122,6 +122,20 @@ export function ChangelogProTier() {
   const panelId = useId();
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<"changelog" | "pro">("changelog");
+  const [proNotice, setProNotice] = useState<string | null>(null);
+  const proTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (proTimerRef.current) clearTimeout(proTimerRef.current);
+    };
+  }, []);
+
+  const handleProSelect = () => {
+    setProNotice("Just kidding. This is free. Chaos can't be monetized.");
+    if (proTimerRef.current) clearTimeout(proTimerRef.current);
+    proTimerRef.current = setTimeout(() => setProNotice(null), 5000);
+  };
 
   const typeColors = {
     feature: "#0cce6b",
@@ -138,6 +152,7 @@ export function ChangelogProTier() {
   return (
     <div style={{ marginBottom: "1.5rem" }}>
       <m.button
+        type="button"
         aria-expanded={isOpen}
         aria-controls={panelId}
         onClick={() => setIsOpen(!isOpen)}
@@ -145,8 +160,8 @@ export function ChangelogProTier() {
         style={{
           width: "100%",
           background: "transparent",
-          border: "1px solid #00ffff22",
-          color: "#00ffff77",
+          border: "1px solid #00ffff33",
+          color: "#66e6e6",
           fontFamily: "monospace",
           fontSize: "0.62rem",
           padding: "0.6rem 0.9rem",
@@ -163,8 +178,9 @@ export function ChangelogProTier() {
           <span
             style={{
               fontSize: "0.45rem",
-              background: "#ff00ff22",
-              color: "#ff00ff",
+              background: "#2a002a",
+              color: "#ff88ff",
+              border: "1px solid #ff77ff44",
               padding: "1px 6px",
               letterSpacing: "1px",
             }}
@@ -194,6 +210,8 @@ export function ChangelogProTier() {
             >
               {/* Section tabs */}
               <div
+                role="tablist"
+                aria-label="Changelog and Pro Tier"
                 style={{
                   display: "flex",
                   borderBottom: "1px solid #00ffff11",
@@ -201,6 +219,9 @@ export function ChangelogProTier() {
               >
                 {(["changelog", "pro"] as const).map((section) => (
                   <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeSection === section}
                     key={section}
                     onClick={() => setActiveSection(section)}
                     style={{
@@ -208,7 +229,7 @@ export function ChangelogProTier() {
                       background: activeSection === section ? "#00ffff0a" : "transparent",
                       border: "none",
                       borderBottom: activeSection === section ? "2px solid #00ffff" : "2px solid transparent",
-                      color: activeSection === section ? "#00ffff" : "#00ffff55",
+                      color: activeSection === section ? "#00ffff" : "#66e6e6",
                       fontFamily: "monospace",
                       fontSize: "0.58rem",
                       padding: "8px",
@@ -260,10 +281,10 @@ export function ChangelogProTier() {
                         >
                           {typeLabels[entry.type]}
                         </span>
-                        <span style={{ fontSize: "10px", color: "#00ffff88", fontFamily: "monospace" }}>
+                        <span style={{ fontSize: "10px", color: "#b3ffff", fontFamily: "monospace" }}>
                           {entry.version}
                         </span>
-                        <span style={{ fontSize: "9px", color: "#00ffff33" }}>
+                        <span style={{ fontSize: "9px", color: "#66e6e6" }}>
                           {entry.date}
                         </span>
                       </div>
@@ -291,7 +312,7 @@ export function ChangelogProTier() {
                     <div style={{ fontSize: "14px", color: "#00ffff", letterSpacing: "3px", marginBottom: "4px" }}>
                       UPGRADE YOUR DESTRUCTION
                     </div>
-                    <div style={{ fontSize: "10px", color: "#00ffff55" }}>
+                    <div style={{ fontSize: "10px", color: "#66e6e6" }}>
                       Enterprise Layout Destruction — integrates with your design system to systematically break it
                     </div>
                   </div>
@@ -334,7 +355,7 @@ export function ChangelogProTier() {
                         <div
                           style={{
                             fontSize: "11px",
-                            color: i === 2 ? "#ff00ff" : "#00ffff",
+                            color: i === 2 ? "#ff77ff" : "#00ffff",
                             letterSpacing: "2px",
                             marginBottom: "4px",
                           }}
@@ -368,21 +389,22 @@ export function ChangelogProTier() {
                           ))}
                         </div>
                         <m.button
+                          type="button"
                           whileHover={{ scale: 1.03 }}
                           whileTap={{ scale: 0.97 }}
                           style={{
                             marginTop: "10px",
                             width: "100%",
-                            background: i === 2 ? "#ff00ff22" : "transparent",
-                            border: `1px solid ${i === 2 ? "#ff00ff66" : "#00ffff33"}`,
-                            color: i === 2 ? "#ff00ff" : "#00ffff88",
+                            background: i === 2 ? "#2a002a" : "transparent",
+                            border: `1px solid ${i === 2 ? "#ff77ff" : "#00ffff44"}`,
+                            color: i === 2 ? "#ff88ff" : "#b3ffff",
                             fontFamily: "monospace",
                             fontSize: "9px",
                             padding: "5px",
                             cursor: "pointer",
                             letterSpacing: "1px",
                           }}
-                          onClick={() => alert("Just kidding. This is free. Chaos can't be monetized.")}
+                          onClick={handleProSelect}
                         >
                           {i === 2 ? "EMBRACE CHAOS" : "SELECT PLAN"}
                         </m.button>
@@ -390,12 +412,27 @@ export function ChangelogProTier() {
                     ))}
                   </div>
 
+                  {proNotice && (
+                    <div
+                      role="status"
+                      style={{
+                        marginTop: "10px",
+                        fontSize: "10px",
+                        color: "#b3ffff",
+                        textAlign: "center",
+                        fontFamily: "monospace",
+                      }}
+                    >
+                      {proNotice}
+                    </div>
+                  )}
+
                   {/* Fine print */}
                   <div
                     style={{
                       marginTop: "12px",
                       fontSize: "8px",
-                      color: "#5f636866",
+                      color: "#9aa0a6",
                       textAlign: "center",
                       lineHeight: "1.6",
                       fontFamily: "monospace",

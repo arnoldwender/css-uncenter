@@ -14,7 +14,7 @@ export function ModeSelector({ activeMode, onModeChange }: ModeSelectorProps) {
         style={{
           fontSize: "0.62rem",
           letterSpacing: "4px",
-          color: "#00ffff77",
+          color: "#66e6e6",
           marginBottom: "0.75rem",
         }}
       >
@@ -34,7 +34,7 @@ export function ModeSelector({ activeMode, onModeChange }: ModeSelectorProps) {
               style={{
                 background: isActive ? "#00ffff15" : "transparent",
                 border: `1px solid ${isActive ? "#00ffff66" : "#00ffff22"}`,
-                color: isActive ? "#00ffff" : "#00ffff77",
+                color: isActive ? "#00ffff" : "#66e6e6",
                 fontFamily: "monospace",
                 fontSize: "var(--text-body)",
                 padding: "0.6rem 0.5rem",

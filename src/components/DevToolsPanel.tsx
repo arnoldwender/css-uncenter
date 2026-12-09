@@ -72,12 +72,12 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
         <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
           <span style={{ color: "#9aa0a6", fontSize: "10px" }}>{">"}</span>
           <span style={{ color: "#00ffff" }}>Elements</span>
-          <span style={{ color: "#5f6368" }}>|</span>
-          <span style={{ color: "#9aa0a6" }}>Styles</span>
-          <span style={{ color: "#5f6368" }}>|</span>
-          <span style={{ color: "#9aa0a6" }}>Computed</span>
+          <span style={{ color: "#9aa0a6" }}>|</span>
+          <span style={{ color: "#b0b5ba" }}>Styles</span>
+          <span style={{ color: "#9aa0a6" }}>|</span>
+          <span style={{ color: "#b0b5ba" }}>Computed</span>
         </span>
-        <span style={{ color: "#5f6368", fontSize: "10px" }}>
+        <span style={{ color: "#9aa0a6", fontSize: "10px" }}>
           {isOpen ? "[-]" : "[+]"}
         </span>
       </m.button>
@@ -103,6 +103,8 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
             >
               {/* Tab bar mimicking DevTools sub-tabs */}
               <div
+                role="tablist"
+                aria-label="DevTools panels"
                 style={{
                   display: "flex",
                   gap: 0,
@@ -112,6 +114,9 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
               >
                 {(["styles", "computed"] as const).map((tab) => (
                   <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === tab}
                     key={tab}
                     onClick={() => setActiveTab(tab)}
                     style={{
@@ -168,12 +173,12 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
                             style={{
                               width: "12px",
                               height: "12px",
-                              border: `1px solid ${isDestroyed ? "#ff6b6b44" : "#5f6368"}`,
+                              border: `1px solid ${isDestroyed ? "#ff7a70" : "#9aa0a6"}`,
                               display: "inline-flex",
                               alignItems: "center",
                               justifyContent: "center",
                               fontSize: "8px",
-                              color: isDestroyed ? "#ff6b6b" : "#5f6368",
+                              color: isDestroyed ? "#ff7a70" : "#b0b5ba",
                               flexShrink: 0,
                             }}
                           >
@@ -186,26 +191,26 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
                               <div
                                 style={{
                                   textDecoration: "line-through",
-                                  color: "#9aa0a666",
+                                  color: "#9aa0a6",
                                   marginBottom: "1px",
                                 }}
                               >
-                                <span style={{ color: "#9cdcfe66" }}>{item.prop}</span>
-                                <span style={{ color: "#5f636866" }}>: </span>
-                                <span style={{ color: "#ce914866" }}>{item.oldVal}</span>
-                                <span style={{ color: "#5f636866" }}>;</span>
+                                <span style={{ color: "#9cdcfe" }}>{item.prop}</span>
+                                <span style={{ color: "#b0b5ba" }}>: </span>
+                                <span style={{ color: "#ce9148" }}>{item.oldVal}</span>
+                                <span style={{ color: "#b0b5ba" }}>;</span>
                               </div>
                             )}
 
                             {/* New or original property */}
                             <div>
-                              <span style={{ color: isDestroyed ? "#9cdcfe" : "#9cdcfe" }}>
+                              <span style={{ color: "#9cdcfe" }}>
                                 {item.prop}
                               </span>
                               <span style={{ color: "#d4d4d4" }}>: </span>
                               <span
                                 style={{
-                                  color: isDestroyed ? "#e9950c" : "#ce9148",
+                                  color: isDestroyed ? "#f5a623" : "#ce9148",
                                   background: isDestroyed ? "#e9950c11" : "transparent",
                                   padding: isDestroyed ? "0 3px" : 0,
                                 }}
@@ -215,7 +220,7 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
                               {isDestroyed && (
                                 <span
                                   style={{
-                                    color: "#f44336",
+                                    color: "#ff7a70",
                                     fontSize: "9px",
                                     marginLeft: "4px",
                                   }}
@@ -223,7 +228,7 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
                                   !important
                                 </span>
                               )}
-                              <span style={{ color: "#5f6368" }}>;</span>
+                              <span style={{ color: "#b0b5ba" }}>;</span>
                             </div>
 
                             {/* Inherited from chaos.css */}
@@ -231,13 +236,13 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
                               <div
                                 style={{
                                   fontSize: "9px",
-                                  color: "#5f6368",
+                                  color: "#9aa0a6",
                                   marginTop: "2px",
                                 }}
                               >
                                 Inherited from:{" "}
-                                <span style={{ color: "#00bcd4" }}>chaos.css</span>
-                                <span style={{ color: "#5f6368" }}> — {snippet.funnyComment}</span>
+                                <span style={{ color: "#4dd0e1" }}>chaos.css</span>
+                                <span style={{ color: "#9aa0a6" }}> — {snippet.funnyComment}</span>
                               </div>
                             )}
                           </div>
@@ -250,7 +255,7 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
                   <div
                     style={{
                       padding: "2px 12px 8px",
-                      color: "#5f6368",
+                      color: "#b0b5ba",
                     }}
                   >
                     {`}`}
@@ -261,7 +266,7 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
                     style={{
                       padding: "6px 12px",
                       borderTop: "1px solid #3c3c3c",
-                      color: "#5f6368",
+                      color: "#9aa0a6",
                       fontSize: "10px",
                     }}
                   >
@@ -295,7 +300,7 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
                       <div
                         style={{
                           fontSize: "9px",
-                          color: "#c89653",
+                          color: "#e6b873",
                           position: "absolute",
                           top: "2px",
                           left: "4px",
@@ -305,11 +310,11 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
                       </div>
 
                       {/* Margin values */}
-                      <div style={{ textAlign: "center", color: "#c89653", fontSize: "10px", marginBottom: "4px" }}>
+                      <div style={{ textAlign: "center", color: "#e6b873", fontSize: "10px", marginBottom: "4px" }}>
                         {boxModel.marginTop}
                       </div>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <span style={{ color: "#c89653", fontSize: "10px" }}>{boxModel.marginLeft}</span>
+                        <span style={{ color: "#e6b873", fontSize: "10px" }}>{boxModel.marginLeft}</span>
 
                         {/* Padding box */}
                         <div
@@ -325,7 +330,7 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
                           <div
                             style={{
                               fontSize: "9px",
-                              color: "#6b9f37",
+                              color: "#9fd669",
                               position: "absolute",
                               top: "2px",
                               left: "4px",
@@ -333,11 +338,11 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
                           >
                             padding
                           </div>
-                          <div style={{ textAlign: "center", color: "#6b9f37", fontSize: "10px", marginBottom: "4px" }}>
+                          <div style={{ textAlign: "center", color: "#9fd669", fontSize: "10px", marginBottom: "4px" }}>
                             {boxModel.paddingTop}
                           </div>
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                            <span style={{ color: "#6b9f37", fontSize: "10px" }}>{boxModel.paddingLeft}</span>
+                            <span style={{ color: "#9fd669", fontSize: "10px" }}>{boxModel.paddingLeft}</span>
 
                             {/* Content box */}
                             <div
@@ -348,21 +353,21 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
                                 textAlign: "center",
                               }}
                             >
-                              <div style={{ color: "#5a9bc6", fontSize: "10px" }}>
+                              <div style={{ color: "#8ac6ee", fontSize: "10px" }}>
                                 {boxModel.width} x {boxModel.height}
                               </div>
                             </div>
 
-                            <span style={{ color: "#6b9f37", fontSize: "10px" }}>{boxModel.paddingRight}</span>
+                            <span style={{ color: "#9fd669", fontSize: "10px" }}>{boxModel.paddingRight}</span>
                           </div>
-                          <div style={{ textAlign: "center", color: "#6b9f37", fontSize: "10px", marginTop: "4px" }}>
+                          <div style={{ textAlign: "center", color: "#9fd669", fontSize: "10px", marginTop: "4px" }}>
                             {boxModel.paddingBottom}
                           </div>
                         </div>
 
-                        <span style={{ color: "#c89653", fontSize: "10px" }}>{boxModel.marginRight}</span>
+                        <span style={{ color: "#e6b873", fontSize: "10px" }}>{boxModel.marginRight}</span>
                       </div>
-                      <div style={{ textAlign: "center", color: "#c89653", fontSize: "10px", marginTop: "4px" }}>
+                      <div style={{ textAlign: "center", color: "#e6b873", fontSize: "10px", marginTop: "4px" }}>
                         {boxModel.marginBottom}
                       </div>
                     </div>
@@ -376,7 +381,7 @@ export function DevToolsPanel({ appliedSnippets, mode, chaos }: DevToolsPanelPro
                         padding: "6px 10px",
                         background: "#f4433611",
                         border: "1px solid #f4433633",
-                        color: "#f44336",
+                        color: "#ff7a70",
                         fontSize: "10px",
                         display: "flex",
                         alignItems: "center",

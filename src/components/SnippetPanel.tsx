@@ -16,7 +16,7 @@ export function SnippetPanel({ snippets, applied, onApply, title }: SnippetPanel
         style={{
           fontSize: "0.62rem",
           letterSpacing: "4px",
-          color: "#00ffff77",
+          color: "#66e6e6",
           marginBottom: "0.75rem",
         }}
       >

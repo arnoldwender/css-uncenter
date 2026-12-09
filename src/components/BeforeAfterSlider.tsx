@@ -24,13 +24,29 @@ export function BeforeAfterSlider({ chaosCount, appliedSnippets, mode }: BeforeA
     <div style={{ marginBottom: "1.5rem" }}>
       <div
         style={{
-          fontSize: "0.62rem",
-          letterSpacing: "4px",
-          color: "#00ffff77",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
           marginBottom: "0.75rem",
+          flexWrap: "wrap",
+          gap: "0.5rem",
         }}
       >
-        BEFORE / AFTER — DRAG OR USE ARROW KEYS TO COMPARE
+        <div
+          style={{
+            fontSize: "0.62rem",
+            letterSpacing: "4px",
+            color: "#66e6e6",
+          }}
+        >
+          BEFORE / AFTER — DRAG OR USE ARROW KEYS TO COMPARE
+        </div>
+        <output
+          aria-live="polite"
+          style={{ fontSize: "0.55rem", color: "#54d9d9", letterSpacing: "1px" }}
+        >
+          {sliderPos}% before / {100 - sliderPos}% after
+        </output>
       </div>
 
       <div
@@ -64,21 +80,22 @@ export function BeforeAfterSlider({ chaosCount, appliedSnippets, mode }: BeforeA
           <div style={{ fontSize: "0.8rem", color: "#00ffff", letterSpacing: "2px", textAlign: "center" }}>
             Perfectly Centered
           </div>
-          <div style={{ fontSize: "0.6rem", color: "#00ffff66", textAlign: "center", maxWidth: "250px", lineHeight: "1.5" }}>
+          <div style={{ fontSize: "0.6rem", color: "#66e6e6", textAlign: "center", maxWidth: "250px", lineHeight: "1.5" }}>
             A beautiful, harmonious layout where everything is in its right place.
           </div>
           <div style={{ display: "flex", gap: "0.5rem" }}>
             {["Home", "About", "Contact"].map((t) => (
-              <span key={t} style={{ fontSize: "0.55rem", color: "#00ffff44", padding: "0.3rem 0.5rem", border: "1px solid #00ffff22" }}>
+              <span key={t} style={{ fontSize: "0.55rem", color: "#66e6e6", padding: "0.3rem 0.5rem", border: "1px solid #00ffff33" }}>
                 {t}
               </span>
             ))}
           </div>
           <button
+            type="button"
             style={{
               background: "transparent",
-              border: "1px solid #00ffff44",
-              color: "#00ffff88",
+              border: "1px solid #00ffff55",
+              color: "#b3ffff",
               fontFamily: "monospace",
               fontSize: "0.6rem",
               padding: "0.3rem 0.8rem",
@@ -88,7 +105,7 @@ export function BeforeAfterSlider({ chaosCount, appliedSnippets, mode }: BeforeA
             BUY NOW
           </button>
           {/* Label */}
-          <div style={{ position: "absolute", top: "8px", left: "8px", fontSize: "0.5rem", color: "#00ffff33", letterSpacing: "2px" }}>
+          <div style={{ position: "absolute", top: "8px", left: "8px", fontSize: "0.5rem", color: "#66e6e6", letterSpacing: "2px" }}>
             BEFORE
           </div>
         </div>
@@ -123,7 +140,7 @@ export function BeforeAfterSlider({ chaosCount, appliedSnippets, mode }: BeforeA
           <div
             style={{
               fontSize: "0.6rem",
-              color: mode === "corporate" ? "#666" : "#00ffff66",
+              color: mode === "corporate" ? "#595959" : "#66e6e6",
               marginLeft: `-${chaosOffset * 0.5}px`,
               marginTop: `${chaosCount * 5}px`,
               transform: `rotate(-${chaosRotation * 0.5}deg) skewX(${chaosCount * 2}deg)`,
@@ -140,9 +157,9 @@ export function BeforeAfterSlider({ chaosCount, appliedSnippets, mode }: BeforeA
                 key={t}
                 style={{
                   fontSize: "0.55rem",
-                  color: mode === "corporate" ? "#999" : "#ff000066",
+                  color: mode === "corporate" ? "#595959" : "#ff6b6b",
                   padding: "0.3rem 0.5rem",
-                  border: `1px solid ${mode === "corporate" ? "#ccc" : "#ff000033"}`,
+                  border: `1px solid ${mode === "corporate" ? "#767676" : "#ff6b6b"}`,
                   fontFamily: corporateFont,
                 }}
               >
@@ -151,10 +168,11 @@ export function BeforeAfterSlider({ chaosCount, appliedSnippets, mode }: BeforeA
             ))}
           </div>
           <button
+            type="button"
             style={{
               background: "transparent",
-              border: `1px solid ${chaosCount >= 5 ? "#ff0000" : "#00ffff44"}`,
-              color: chaosCount >= 5 ? "#ff0000" : "#00ffff88",
+              border: `1px solid ${chaosCount >= 5 ? "#ff6b6b" : mode === "corporate" ? "#595959" : "#00ffff55"}`,
+              color: chaosCount >= 5 ? (mode === "corporate" ? "#b31412" : "#ff6b6b") : (mode === "corporate" ? "#333333" : "#b3ffff"),
               fontFamily: corporateFont || "monospace",
               fontSize: chaosCount >= 5 ? "0.4rem" : "0.6rem",
               padding: "0.3rem 0.8rem",
@@ -167,7 +185,7 @@ export function BeforeAfterSlider({ chaosCount, appliedSnippets, mode }: BeforeA
             {chaosCount >= 5 ? "HELP ME" : "BUY NOW (maybe)"}
           </button>
           {/* Label */}
-          <div style={{ position: "absolute", top: "8px", right: "8px", fontSize: "0.5rem", color: mode === "corporate" ? "#999" : "#ff000066", letterSpacing: "2px" }}>
+          <div style={{ position: "absolute", top: "8px", right: "8px", fontSize: "0.5rem", color: mode === "corporate" ? "#595959" : "#ff6b6b", letterSpacing: "2px" }}>
             AFTER
           </div>
         </div>

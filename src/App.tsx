@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { m } from "framer-motion";
 import {
   CSS_SNIPPETS,
@@ -31,9 +31,16 @@ import { CSSOutputPanel } from "./components/CSSOutputPanel";
 import { Achievements } from "./components/Achievements";
 import { ShareCard } from "./components/ShareCard";
 import { Footer } from "./components/Footer";
-import { DevToolsPanel } from "./components/DevToolsPanel";
-import { CenteringReport } from "./components/CenteringReport";
-import { ChangelogProTier } from "./components/ChangelogProTier";
+
+const DevToolsPanel = lazy(() =>
+  import("./components/DevToolsPanel").then((m) => ({ default: m.DevToolsPanel }))
+);
+const CenteringReport = lazy(() =>
+  import("./components/CenteringReport").then((m) => ({ default: m.CenteringReport }))
+);
+const ChangelogProTier = lazy(() =>
+  import("./components/ChangelogProTier").then((m) => ({ default: m.ChangelogProTier }))
+);
 
 /* ── Main app: orchestrates chaos state, scores, achievements, and effects ── */
 export default function App() {
@@ -58,6 +65,15 @@ export default function App() {
 
   /* Easter egg: rubber band overlay when user tries to center */
   const [showRubberBand, setShowRubberBand] = useState(false);
+  const rubberBandTimer = useRef<ReturnType<typeof setTimeout>>();
+
+  /* Cleanup timers on unmount */
+  useEffect(() => {
+    return () => {
+      clearTimeout(newlyUnlockedTimer.current);
+      clearTimeout(rubberBandTimer.current);
+    };
+  }, []);
 
   /* Easter egg: extra snippets unlocked at max chaos */
   const [extraUnlocked, setExtraUnlocked] = useState(false);
@@ -156,7 +172,8 @@ export default function App() {
   const handleTryCenter = useCallback(() => {
     sounds.rubberBand();
     setShowRubberBand(true);
-    setTimeout(() => setShowRubberBand(false), 1500);
+    clearTimeout(rubberBandTimer.current);
+    rubberBandTimer.current = setTimeout(() => setShowRubberBand(false), 1500);
   }, [sounds]);
 
   return (
@@ -170,6 +187,9 @@ export default function App() {
         overflow: "hidden",
       }}
     >
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <style>{`
         * { box-sizing: border-box; }
         @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
@@ -186,113 +206,122 @@ export default function App() {
       <div style={{ maxWidth: "800px", margin: "0 auto", padding: "2rem 1.5rem" }}>
         <Header title={titleGlitch} chaosCount={c} mode={mode} score={score} />
 
-        <ModeSelector activeMode={mode} onModeChange={setMode} />
+        <main id="main-content" tabIndex={-1}>
+          <ModeSelector activeMode={mode} onModeChange={setMode} />
 
-        <ScoreBoard score={score} highScore={highScore} globalCounter={globalCounter} />
+          <ScoreBoard score={score} highScore={highScore} globalCounter={globalCounter} />
 
-        <ChaosMeter chaos={chaos} />
+          <ChaosMeter chaos={chaos} />
 
-        <LivePreview
-          chaosCount={c}
-          appliedSnippets={appliedSnippets}
-          mode={mode}
-          onTryCenter={handleTryCenter}
-        />
+          <LivePreview
+            chaosCount={c}
+            appliedSnippets={appliedSnippets}
+            mode={mode}
+            onTryCenter={handleTryCenter}
+          />
 
-        <BeforeAfterSlider
-          chaosCount={c}
-          appliedSnippets={appliedSnippets}
-          mode={mode}
-        />
+          <BeforeAfterSlider
+            chaosCount={c}
+            appliedSnippets={appliedSnippets}
+            mode={mode}
+          />
 
-        <SnippetPanel
-          snippets={CSS_SNIPPETS}
-          applied={applied}
-          onApply={applyChaos}
-        />
+          <SnippetPanel
+            snippets={CSS_SNIPPETS}
+            applied={applied}
+            onApply={applyChaos}
+          />
 
-        {/* Easter egg: extra snippets unlocked at max chaos — no AnimatePresence to prevent render blocking */}
-        {extraUnlocked && (
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <SnippetPanel
-              snippets={EXTRA_SNIPPETS}
-              applied={applied}
-              onApply={applyExtraChaos}
-              title='EVEN MORE CHAOS — UNLOCKED'
-            />
-          </m.div>
-        )}
+          {/* Easter egg: extra snippets unlocked at max chaos — no AnimatePresence to prevent render blocking */}
+          {extraUnlocked && (
+            <m.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <SnippetPanel
+                snippets={EXTRA_SNIPPETS}
+                applied={applied}
+                onApply={applyExtraChaos}
+                title='EVEN MORE CHAOS — UNLOCKED'
+              />
+            </m.div>
+          )}
 
-        <CSSOutputPanel appliedSnippets={appliedSnippets} />
+          <CSSOutputPanel appliedSnippets={appliedSnippets} />
 
-        {/* DevTools-style CSS inspection panel */}
-        <DevToolsPanel appliedSnippets={appliedSnippets} mode={mode} chaos={chaos} />
+          {/* DevTools-style CSS inspection panel */}
+          <Suspense fallback={null}>
+            <DevToolsPanel appliedSnippets={appliedSnippets} mode={mode} chaos={chaos} />
+          </Suspense>
 
-        {/* Lighthouse-style centering compliance gauges */}
-        <CenteringReport appliedSnippets={appliedSnippets} chaos={chaos} />
+          {/* Lighthouse-style centering compliance gauges */}
+          <Suspense fallback={null}>
+            <CenteringReport appliedSnippets={appliedSnippets} chaos={chaos} />
+          </Suspense>
 
-        {/* Fake changelog and Pro tier marketing */}
-        <ChangelogProTier />
+          {/* Fake changelog and Pro tier marketing */}
+          <Suspense fallback={null}>
+            <ChangelogProTier />
+          </Suspense>
 
-        <Achievements
-          achievements={ACHIEVEMENTS}
-          unlockedIds={unlockedIds}
-          newlyUnlocked={newlyUnlocked}
-        />
+          <Achievements
+            achievements={ACHIEVEMENTS}
+            unlockedIds={unlockedIds}
+            newlyUnlocked={newlyUnlocked}
+          />
 
-        <ShareCard score={score} chaosCount={c} mode={mode} />
+          <ShareCard score={score} chaosCount={c} mode={mode} />
 
-        {/* Rotating pro tip ticker */}
-        <div
-          style={{
-            marginBottom: "1.5rem",
-            borderTop: "1px solid #00ffff22",
-            borderBottom: "1px solid #00ffff22",
-            padding: "0.5rem 0",
-          }}
-        >
+          {/* Rotating pro tip ticker */}
           <div
             style={{
-              fontSize: "0.65rem",
-              color: "#00ffff66",
-              letterSpacing: "2px",
-              animation: "blink 3s infinite",
+              marginBottom: "1.5rem",
+              borderTop: "1px solid #00ffff22",
+              borderBottom: "1px solid #00ffff22",
+              padding: "0.5rem 0",
             }}
           >
-            {tip}
-          </div>
-        </div>
-
-        {/* Reset button */}
-        {applied.length > 0 && (
-          <m.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            style={{ textAlign: "center", marginBottom: "1.5rem" }}
-          >
-            <m.button
-              onClick={resetChaos}
-              whileHover={{ scale: 1.05, borderColor: "#ff000088" }}
-              whileTap={{ scale: 0.95 }}
+            <div
               style={{
-                background: "transparent",
-                border: "1px solid #ff000044",
-                color: "#ff000066",
-                fontFamily: "monospace",
                 fontSize: "0.65rem",
-                padding: "0.4rem 1rem",
-                cursor: "pointer",
+                color: "#66e6e6",
                 letterSpacing: "2px",
+                animation: "blink 3s infinite",
               }}
             >
-              RESTORE SANITY (undo all)
-            </m.button>
-          </m.div>
-        )}
+              {tip}
+            </div>
+          </div>
+
+          {/* Reset button */}
+          {applied.length > 0 && (
+            <m.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              style={{ textAlign: "center", marginBottom: "1.5rem" }}
+            >
+              <m.button
+                type="button"
+                onClick={resetChaos}
+                whileHover={{ scale: 1.05, borderColor: "#ff6b6b" }}
+                whileTap={{ scale: 0.95 }}
+                style={{
+                  background: "transparent",
+                  border: "1px solid #ff6b6b",
+                  color: "#ff6b6b",
+                  fontFamily: "monospace",
+                  fontSize: "0.65rem",
+                  padding: "0.4rem 1rem",
+                  cursor: "pointer",
+                  letterSpacing: "2px",
+                }}
+              >
+                RESTORE SANITY (undo all)
+              </m.button>
+            </m.div>
+          )}
+        </main>
 
         <Footer chaosCount={c} mode={mode} />
       </div>

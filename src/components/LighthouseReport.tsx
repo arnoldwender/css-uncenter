@@ -45,7 +45,7 @@ function LighthouseGauge({
   return (
     <div style={{ textAlign: "center", flex: 1 }}>
       <div style={{ position: "relative", width: "100px", height: "100px", margin: "0 auto" }}>
-        <svg width="100" height="100" viewBox="0 0 100 100">
+        <svg width="100" height="100" viewBox="0 0 100 100" aria-hidden="true">
           {/* Background circle */}
           <circle
             cx="50"
@@ -330,7 +330,7 @@ export function LighthouseReport({ appliedSnippets, chaos }: LighthouseReportPro
             </span>
           )}
         </span>
-        <span style={{ color: "#5f6368", fontSize: "10px" }}>
+        <span style={{ color: "#9aa0a6", fontSize: "10px" }}>
           {isOpen ? "[-]" : "[+]"}
         </span>
       </m.button>
@@ -436,7 +436,7 @@ export function LighthouseReport({ appliedSnippets, chaos }: LighthouseReportPro
                   >
                     <div>
                       <span style={{ color: "#9cdcfe" }}>{opp.element}</span>
-                      <span style={{ color: "#5f6368" }}>{" \u2192 "}</span>
+                      <span style={{ color: "#9aa0a6" }}>{" \u2192 "}</span>
                       <span style={{ color: "#ce9148" }}>{opp.property}</span>
                     </div>
                     <span style={{ color: "#0cce6b", fontSize: "9px" }}>{opp.potential}</span>
@@ -449,7 +449,7 @@ export function LighthouseReport({ appliedSnippets, chaos }: LighthouseReportPro
                 style={{
                   padding: "8px 12px",
                   fontSize: "9px",
-                  color: "#5f6368",
+                  color: "#9aa0a6",
                   textAlign: "center",
                 }}
               >
