@@ -1,4 +1,4 @@
-import { useState, useMemo, useId } from "react";
+import { useState, useMemo, useId, useEffect, useRef } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { type CSSSnippet, CSS_COMMENTS } from "../constants";
 
@@ -11,6 +11,13 @@ export function CSSOutputPanel({ appliedSnippets }: CSSOutputPanelProps) {
   const panelId = useId();
   const [copied, setCopied] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   /* Generate the full CSS output with funny comments */
   const cssOutput = useMemo(() => {
@@ -50,7 +57,8 @@ export function CSSOutputPanel({ appliedSnippets }: CSSOutputPanelProps) {
     try {
       await navigator.clipboard.writeText(cssOutput);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       /* Clipboard API unavailable */
     }
@@ -72,6 +80,7 @@ export function CSSOutputPanel({ appliedSnippets }: CSSOutputPanelProps) {
   return (
     <div style={{ marginBottom: "1.5rem" }}>
       <m.button
+        type="button"
         aria-expanded={isOpen}
         aria-controls={panelId}
         onClick={() => setIsOpen(!isOpen)}
@@ -79,8 +88,8 @@ export function CSSOutputPanel({ appliedSnippets }: CSSOutputPanelProps) {
         style={{
           width: "100%",
           background: "transparent",
-          border: "1px solid #00ffff22",
-          color: "#00ffff77",
+          border: "1px solid #00ffff33",
+          color: "#66e6e6",
           fontFamily: "monospace",
           fontSize: "0.62rem",
           padding: "0.6rem 0.9rem",
@@ -123,11 +132,12 @@ export function CSSOutputPanel({ appliedSnippets }: CSSOutputPanelProps) {
                 }}
               >
                 <button
+                  type="button"
                   onClick={handleCopy}
                   style={{
                     background: "transparent",
                     border: "1px solid #00ffff33",
-                    color: copied ? "#00ff88" : "#00ffff88",
+                    color: copied ? "#5cff99" : "#b3ffff",
                     fontFamily: "monospace",
                     fontSize: "0.55rem",
                     padding: "0.25rem 0.6rem",
@@ -138,11 +148,12 @@ export function CSSOutputPanel({ appliedSnippets }: CSSOutputPanelProps) {
                   {copied ? "COPIED!" : "COPY"}
                 </button>
                 <button
+                  type="button"
                   onClick={handleDownload}
                   style={{
                     background: "transparent",
                     border: "1px solid #00ffff33",
-                    color: "#00ffff88",
+                    color: "#b3ffff",
                     fontFamily: "monospace",
                     fontSize: "0.55rem",
                     padding: "0.25rem 0.6rem",
@@ -160,7 +171,7 @@ export function CSSOutputPanel({ appliedSnippets }: CSSOutputPanelProps) {
                   margin: 0,
                   padding: "0.9rem",
                   fontSize: "0.58rem",
-                  color: "#00ffff66",
+                  color: "#66e6e6",
                   lineHeight: "1.7",
                   overflowX: "auto",
                   maxHeight: "300px",

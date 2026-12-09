@@ -101,20 +101,21 @@ export function LivePreview({ chaosCount, appliedSnippets, mode, onTryCenter }: 
           style={{
             fontSize: "0.62rem",
             letterSpacing: "4px",
-            color: "#00ffff77",
+            color: "#66e6e6",
           }}
         >
           LIVE PREVIEW
         </div>
         {c > 0 && (
           <m.button
+            type="button"
             onClick={onTryCenter}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             style={{
               background: "transparent",
-              border: "1px solid #00ffff22",
-              color: "#00ffff44",
+              border: "1px solid #00ffff44",
+              color: "#66e6e6",
               fontFamily: "monospace",
               fontSize: "0.55rem",
               padding: "0.2rem 0.6rem",
@@ -161,7 +162,7 @@ export function LivePreview({ chaosCount, appliedSnippets, mode, onTryCenter }: 
           >
             {mode === "corporate" ? "ACME CORP" : "GENERIC STARTUP"}
           </div>
-          <div style={{ display: "flex", gap: "1rem", fontSize: "0.58rem", color: mode === "corporate" ? "#aaccff" : "#00ffff66" }}>
+          <div style={{ display: "flex", gap: "1rem", fontSize: "0.58rem", color: mode === "corporate" ? "#e0eeff" : "#66e6e6" }}>
             <span>Home</span>
             <span>About</span>
             <span>Products</span>
@@ -194,7 +195,7 @@ export function LivePreview({ chaosCount, appliedSnippets, mode, onTryCenter }: 
           <div
             style={{
               fontSize: "0.68rem",
-              color: mode === "corporate" ? "#666" : "#00ffff88",
+              color: mode === "corporate" ? "#595959" : "#b3ffff",
               lineHeight: "1.6",
               maxWidth: "400px",
               margin: "0 auto",
@@ -245,7 +246,7 @@ export function LivePreview({ chaosCount, appliedSnippets, mode, onTryCenter }: 
                 >
                   {label}
                 </div>
-                <div style={{ fontSize: "0.55rem", color: mode === "corporate" ? "#999" : "#00ffff55", lineHeight: "1.4" }}>
+                <div style={{ fontSize: "0.55rem", color: mode === "corporate" ? "#595959" : "#66e6e6", lineHeight: "1.4" }}>
                   {c >= 5 ? "????" : "Lorem ipsum dolor sit amet."}
                 </div>
               </m.div>
@@ -263,11 +264,12 @@ export function LivePreview({ chaosCount, appliedSnippets, mode, onTryCenter }: 
           }}
         >
           <m.button
+            type="button"
             whileHover={{ scale: c < 3 ? 1.05 : 0.95 }}
             style={{
               background: mode === "corporate" ? "#003366" : "transparent",
-              border: `1px solid ${c >= 5 ? "#ff0000" : mode === "corporate" ? "#003366" : "#00ffff"}`,
-              color: c >= 5 ? "#ff0000" : mode === "corporate" ? "#fff" : "#00ffff",
+              border: `1px solid ${c >= 5 ? (mode === "corporate" ? "#b31412" : "#ff6b6b") : mode === "corporate" ? "#003366" : "#00ffff"}`,
+              color: c >= 5 ? (mode === "corporate" ? "#b31412" : "#ff6b6b") : mode === "corporate" ? "#fff" : "#00ffff",
               fontFamily: fontOverrides.fontFamily || corporateFont || "monospace",
               fontSize: c >= 6 ? "0.4rem" : "0.72rem",
               padding: "0.5rem 1.2rem",
@@ -288,7 +290,7 @@ export function LivePreview({ chaosCount, appliedSnippets, mode, onTryCenter }: 
             borderTop: `1px solid ${mode === "corporate" ? "#ccc" : "#00ffff11"}`,
             padding: "0.5rem 1rem",
             fontSize: "0.5rem",
-            color: mode === "corporate" ? "#999" : "#00ffff33",
+            color: mode === "corporate" ? "#595959" : "#54d9d9",
             textAlign: "center",
             fontFamily: fontOverrides.fontFamily || corporateFont,
           }}
@@ -335,7 +337,7 @@ export function LivePreview({ chaosCount, appliedSnippets, mode, onTryCenter }: 
                 left: "50%",
                 transform: "translateX(-50%)",
                 fontSize: "0.6rem",
-                color: "#ff00ff",
+                color: "#ff77ff",
                 fontFamily: "monospace",
                 letterSpacing: "1px",
                 textShadow: "0 0 10px #ff00ff",

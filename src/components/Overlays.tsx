@@ -73,10 +73,10 @@ export function RubberBandOverlay({ show }: RubberBandOverlayProps) {
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
             style={{
               background: "#000",
-              border: "2px solid #ff0000",
+              border: "2px solid #ff6b6b",
               padding: "1rem 2rem",
               fontFamily: "monospace",
-              color: "#ff0000",
+              color: "#ff6b6b",
               fontSize: "0.9rem",
               letterSpacing: "3px",
               boxShadow: "0 0 30px rgba(255, 0, 0, 0.3)",
@@ -84,7 +84,7 @@ export function RubberBandOverlay({ show }: RubberBandOverlayProps) {
             }}
           >
             <div>{EASTER_EGG_MESSAGES.tryCenter}</div>
-            <div style={{ fontSize: "0.55rem", color: "#ff000066", marginTop: "0.3rem", letterSpacing: "1px" }}>
+            <div style={{ fontSize: "0.55rem", color: "#ff8a8a", marginTop: "0.3rem", letterSpacing: "1px" }}>
               ALL ELEMENTS HAVE BEEN SNAPPED BACK OFF-CENTER
             </div>
           </m.div>

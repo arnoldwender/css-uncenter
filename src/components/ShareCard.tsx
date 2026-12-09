@@ -50,13 +50,14 @@ export function ShareCard({ score, chaosCount, mode }: ShareCardProps) {
   return (
     <div style={{ marginBottom: "1.5rem" }}>
       <button
+        type="button"
         aria-expanded={showCard}
         aria-controls={panelId}
         onClick={() => setShowCard(!showCard)}
         style={{
           background: "transparent",
-          border: "1px solid #00ffff22",
-          color: "#00ffff77",
+          border: "1px solid #00ffff33",
+          color: "#66e6e6",
           fontFamily: "monospace",
           fontSize: "0.62rem",
           padding: "0.5rem 0.9rem",
@@ -86,13 +87,13 @@ export function ShareCard({ score, chaosCount, mode }: ShareCardProps) {
               fontFamily: "monospace",
             }}
           >
-            <div style={{ fontSize: "0.55rem", color: "#00ffff55", letterSpacing: "4px", marginBottom: "0.5rem" }}>
+            <div style={{ fontSize: "0.55rem", color: "#66e6e6", letterSpacing: "4px", marginBottom: "0.5rem" }}>
               ARNOLD WENDER LAYOUT DESTRUCTION SUITE
             </div>
             <div style={{ fontSize: "1.4rem", color: "#00ffff", letterSpacing: "3px", textShadow: "0 0 20px #00ffff", marginBottom: "0.5rem" }}>
               CSS UN-CENTER PRO
             </div>
-            <div style={{ fontSize: "0.6rem", color: "#00ffff66", marginBottom: "1rem", letterSpacing: "1px" }}>
+            <div style={{ fontSize: "0.6rem", color: "#66e6e6", marginBottom: "1rem", letterSpacing: "1px" }}>
               v6.6.6 — MAKING DIVS SUFFER SINCE 2026
             </div>
 
@@ -100,22 +101,22 @@ export function ShareCard({ score, chaosCount, mode }: ShareCardProps) {
             <div style={{ display: "flex", justifyContent: "center", gap: "2rem", marginBottom: "1rem" }}>
               <div>
                 <div style={{ fontSize: "1.5rem", color: "#00ffff", fontWeight: "bold" }}>{score}</div>
-                <div style={{ fontSize: "0.5rem", color: "#00ffff55", letterSpacing: "2px" }}>POINTS</div>
+                <div style={{ fontSize: "0.5rem", color: "#66e6e6", letterSpacing: "2px" }}>POINTS</div>
               </div>
               <div>
-                <div style={{ fontSize: "1.5rem", color: "#ff0000", fontWeight: "bold" }}>{chaosCount}</div>
-                <div style={{ fontSize: "0.5rem", color: "#ff000088", letterSpacing: "2px" }}>SNIPPETS</div>
+                <div style={{ fontSize: "1.5rem", color: "#ff6b6b", fontWeight: "bold" }}>{chaosCount}</div>
+                <div style={{ fontSize: "0.5rem", color: "#ff8a8a", letterSpacing: "2px" }}>SNIPPETS</div>
               </div>
               <div>
-                <div style={{ fontSize: "1.5rem", color: "#ff00ff", fontWeight: "bold" }}>{mode.toUpperCase()}</div>
-                <div style={{ fontSize: "0.5rem", color: "#ff00ff88", letterSpacing: "2px" }}>MODE</div>
+                <div style={{ fontSize: "1.5rem", color: "#ff77ff", fontWeight: "bold" }}>{mode.toUpperCase()}</div>
+                <div style={{ fontSize: "0.5rem", color: "#ff99ff", letterSpacing: "2px" }}>MODE</div>
               </div>
             </div>
 
             {/* Before/After mini comparison */}
             <div style={{ display: "flex", gap: "0.5rem", justifyContent: "center", marginBottom: "1rem" }}>
               <div style={{ border: "1px solid #00ffff22", padding: "0.6rem 1rem", flex: 1, maxWidth: "160px" }}>
-                <div style={{ fontSize: "0.5rem", color: "#00ffff44", marginBottom: "0.3rem", letterSpacing: "2px" }}>BEFORE</div>
+                <div style={{ fontSize: "0.5rem", color: "#54d9d9", marginBottom: "0.3rem", letterSpacing: "2px" }}>BEFORE</div>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.2rem" }}>
                   <div style={{ width: "80%", height: "4px", background: "#00ffff33" }} />
                   <div style={{ width: "60%", height: "3px", background: "#00ffff22" }} />
@@ -123,7 +124,7 @@ export function ShareCard({ score, chaosCount, mode }: ShareCardProps) {
                 </div>
               </div>
               <div style={{ border: "1px solid #ff000033", padding: "0.6rem 1rem", flex: 1, maxWidth: "160px" }}>
-                <div style={{ fontSize: "0.5rem", color: "#ff000066", marginBottom: "0.3rem", letterSpacing: "2px" }}>AFTER</div>
+                <div style={{ fontSize: "0.5rem", color: "#ff6b6b", marginBottom: "0.3rem", letterSpacing: "2px" }}>AFTER</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.2rem" }}>
                   <div style={{ width: "80%", height: "4px", background: "#ff000033", marginLeft: "30%", transform: "rotate(5deg)" }} />
                   <div style={{ width: "60%", height: "3px", background: "#ff000022", marginLeft: "-10%", transform: "skewX(12deg)" }} />
@@ -132,20 +133,21 @@ export function ShareCard({ score, chaosCount, mode }: ShareCardProps) {
               </div>
             </div>
 
-            <div style={{ fontSize: "0.5rem", color: "#00ffff33", letterSpacing: "2px" }}>
-              cssuncenter.dev — BECAUSE CENTERED LAYOUTS ARE TOO MAINSTREAM
+            <div style={{ fontSize: "0.5rem", color: "#54d9d9", letterSpacing: "2px" }}>
+              css-uncenter.netlify.app — BECAUSE CENTERED LAYOUTS ARE TOO MAINSTREAM
             </div>
           </div>
 
           {/* Download button */}
           <button
+            type="button"
             onClick={generateImage}
             disabled={generating}
             style={{
               marginTop: "0.5rem",
               background: "transparent",
               border: "1px solid #00ffff33",
-              color: generating ? "#00ffff44" : "#00ffff88",
+              color: generating ? "#54d9d9" : "#b3ffff",
               fontFamily: "monospace",
               fontSize: "0.6rem",
               padding: "0.4rem 1rem",

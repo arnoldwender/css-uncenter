@@ -1,5 +1,5 @@
 {
-  "name": "vite-react-typescript-starter",
+  "name": "css-uncenter",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,10 +9,10 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "test": "node --test scripts/*.test.mjs",
     "test:storage": "node scripts/storage.test.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.57.4",
     "canvas-confetti": "^1.9.4",
     "framer-motion": "^12.38.0",
     "html2canvas": "^1.4.1",
@@ -34,7 +34,7 @@
     "postcss": "^8.5.26",
     "tailwindcss": "^3.4.19",
     "typescript": "^5.5.3",
-    "typescript-eslint": "^8.3.0",
+    "typescript-eslint": "^8.58.0",
     "vite": "^8.3.5"
   }
 }

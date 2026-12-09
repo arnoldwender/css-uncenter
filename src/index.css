@@ -88,10 +88,40 @@ button:focus-visible,
   *,
   *::before,
   *::after {
-    animation: none !important;
-    transition: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+@media (forced-colors: active) {
+  button,
+  a,
+  input,
+  select,
+  [role="button"] {
+    border: 1px solid ButtonText !important;
+    outline-color: Highlight !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10001;
+  background: #00ffff;
+  color: #000000;
+  padding: 0.5rem 1rem;
+  font-family: monospace;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
 }
 
 *,
@@ -103,6 +133,8 @@ button:focus-visible,
 
 body {
   background: #000;
+  color: #00ffff;
+  letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

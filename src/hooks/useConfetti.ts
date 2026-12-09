@@ -10,7 +10,9 @@ export function useConfetti() {
   const reduced = useRef(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const reducedMotion = useReducedMotion();
-  reduced.current = Boolean(reducedMotion);
+  useEffect(() => {
+    reduced.current = Boolean(reducedMotion);
+  }, [reducedMotion]);
 
   /* An import finishing after reset or unmount must not resurrect particles. */
   const loadEngine = useCallback(async () => {
@@ -58,6 +60,7 @@ export function useConfetti() {
     });
 
     timers.current.push(setTimeout(() => {
+      if (reduced.current) return;
       confetti({
         disableForReducedMotion: true,
         particleCount: 120,
@@ -72,6 +75,7 @@ export function useConfetti() {
 
     /* Final center burst */
     timers.current.push(setTimeout(() => {
+      if (reduced.current) return;
       confetti({
         disableForReducedMotion: true,
         particleCount: 80,

@@ -11,23 +11,19 @@ interface HeaderProps {
 
 export function Header({ title, chaosCount: c, mode, score }: HeaderProps) {
   return (
+    <header style={{ marginBottom: "2rem", borderBottom: "1px solid #00ffff33", paddingBottom: "1.5rem" }}>
     <m.div
       animate={{
         marginLeft: c >= 1 ? `${c * 8}px` : "0px",
         rotate: mode === "anarchy" && c >= 3 ? c * 0.5 : 0,
       }}
       transition={{ type: "spring", stiffness: 120, damping: 15 }}
-      style={{
-        marginBottom: "2rem",
-        borderBottom: "1px solid #00ffff33",
-        paddingBottom: "1.5rem",
-      }}
     >
       <div
         style={{
           fontSize: "0.65rem",
           letterSpacing: "6px",
-          color: "#00ffff55",
+          color: "#66e6e6",
           marginBottom: "0.5rem",
         }}
       >
@@ -51,7 +47,7 @@ export function Header({ title, chaosCount: c, mode, score }: HeaderProps) {
       <div
         style={{
           fontSize: "0.7rem",
-          color: "#00ffff88",
+          color: "#66e6e6",
           letterSpacing: "2px",
           display: "flex",
           justifyContent: "space-between",
@@ -63,7 +59,7 @@ export function Header({ title, chaosCount: c, mode, score }: HeaderProps) {
           <m.span
             key={score}
             initial={{ scale: 1.5, color: "#00ff88" }}
-            animate={{ scale: 1, color: "#00ffff88" }}
+            animate={{ scale: 1, color: "#66e6e6" }}
             style={{ fontSize: "0.65rem", letterSpacing: "1px" }}
           >
             {score} PTS
@@ -79,7 +75,7 @@ export function Header({ title, chaosCount: c, mode, score }: HeaderProps) {
           display: "flex",
           gap: "1.5rem",
           fontSize: "0.6rem",
-          color: "#00ffff44",
+          color: "#54d9d9",
           flexWrap: "wrap",
         }}
       >
@@ -89,5 +85,6 @@ export function Header({ title, chaosCount: c, mode, score }: HeaderProps) {
         <span>!IMPORTANT EVERYWHERE</span>
       </m.div>
     </m.div>
+    </header>
   );
 }

@@ -9,7 +9,7 @@ interface FooterProps {
 
 export function Footer({ chaosCount: c, mode }: FooterProps) {
   return (
-    <>
+    <footer>
     <m.div
       animate={{
         textAlign: c >= 3 ? "right" : "center",
@@ -21,7 +21,7 @@ export function Footer({ chaosCount: c, mode }: FooterProps) {
         borderTop: "1px solid #00ffff22",
         paddingTop: "1.5rem",
         fontSize: "0.58rem",
-        color: "#00ffff33",
+        color: "#54d9d9",
         letterSpacing: "2px",
         lineHeight: "2.2",
         fontFamily: mode === "corporate" ? "'Papyrus', fantasy" : "monospace",
@@ -34,7 +34,7 @@ export function Footer({ chaosCount: c, mode }: FooterProps) {
         BUILT BY ARNOLD WENDER — WE KNOW HOW TO CENTER DIVS. WE JUST CHOSE NOT
         TO.
       </div>
-      <div style={{ color: "#ff000022", marginTop: "0.3rem" }}>
+      <div style={{ color: "#ff6b6b", marginTop: "0.3rem" }}>
         HTTP 418 — EVEN THIS FOOTER IS MISALIGNED
       </div>
     </m.div>
@@ -46,6 +46,6 @@ export function Footer({ chaosCount: c, mode }: FooterProps) {
       <a href="/impressum/" style={{ color: "#00ffff", padding: "0.75rem 0", minHeight: "44px" }}>Impressum</a>
       <a href="/datenschutz/" style={{ color: "#00ffff", padding: "0.75rem 0", minHeight: "44px" }}>Datenschutz</a>
     </nav>
-    </>
+    </footer>
   );
 }
